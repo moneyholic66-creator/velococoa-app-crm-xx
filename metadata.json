@@ -1,0 +1,8 @@
+{
+  "name": "Velo Cocoa Enterprise ERP",
+  "description": "Enterprise CRM and ERP solution for PT. Velo Cocoa, integrated with real-time Odoo synchronization for leads, sales, accounting, and activities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

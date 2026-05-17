@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Basic helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Allow users to manage their own profile
+    match /users/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Allow any signed-in user to read and write tasks and deals for now
+    // We can harden this later once we confirm connectivity
+    match /tasks/{taskId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /deals/{dealId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /test/connection {
+      allow read: if isSignedIn();
+    }
+
+    // Admins collection
+    match /admins/{adminId} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+    
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
